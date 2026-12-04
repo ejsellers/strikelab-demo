@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StrikeLab — Options Strategy Toolkit</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="description" content="Model option strategies with profit heatmaps, payoff charts, an optimizer and a simulated flow tape.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<script>try { var t = localStorage.getItem('strikelab.theme'); if (/^(charcoal|black|light)$/.test(t)) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<header class="top" id="hdr">
+  <div class="wrap nav">
+    <div class="brand-box"><!-- the data status sits under the name, so the menu has room for one line -->
+      <a href="#/" class="brand" aria-label="StrikeLab home">
+        <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="#0f1a52" stroke="#22a3e8" stroke-width="1.5"/><path d="M6 22h9l10-12" fill="none" stroke="#22d36b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="22" r="2.4" fill="#ffd60a"/></svg>
+        <span>Strike<b>Lab</b></span>
+      </a>
+      <span class="data-pill" id="dataPill">Connecting…</span>
+    </div>
+    <button class="burger" id="burger" aria-label="Open menu">&#9776;</button>
+    <nav class="menu-main" aria-label="Main">
+      <a class="nav-link" href="#/markets">Markets</a>
+      <div class="nav-item" id="buildItem">
+        <button class="nav-link" data-act="toggle-mega" aria-haspopup="true">Build <svg class="chev" viewBox="0 0 16 16"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+        <div class="mega" id="mega"></div>
+      </div>
+      <a class="nav-link" href="#/chart">Charts</a>
+      <a class="nav-link" href="#/optimize">Optimize</a>
+      <div class="nav-item has-dd" id="flowItem">
+        <button class="nav-link" data-act="toggle-flow" aria-haspopup="true">Flow <svg class="chev" viewBox="0 0 16 16"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+        <div class="dd-menu">
+          <a href="#/flow">Live tape</a>
+          <a href="#/flow/sweeps">Sweeps only</a>
+          <a href="#/flow/blocks">Block trades</a>
+          <a href="#/flow/bullish">Bullish prints</a>
+          <a href="#/flow/bearish">Bearish prints</a>
+          <a href="#/flow/0dte">0DTE prints</a>
+          <a href="#/flow/guide">How to read flow</a>
+        </div>
+      </div>
+    </nav>
+    <nav class="menu-side" aria-label="Secondary">
+      <a class="nav-link" href="#/strategies">Strategy Library</a>
+      <a class="nav-link" href="#/account">Account</a>
+      <div class="nav-item has-dd" id="themeItem">
+        <button class="nav-link th-btn" data-act="toggle-theme" aria-haspopup="true" aria-label="Color theme" title="Color theme"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button>
+        <div class="dd-menu th-menu" id="themeMenu" role="menu" aria-label="Color theme"></div>
+      </div>
+      <a class="btn cta sm" href="#/build/bull-call-spread">Launch Builder</a>
+    </nav>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="#/" class="brand"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="#0f1a52" stroke="#22a3e8" stroke-width="1.5"/><path d="M6 22h9l10-12" fill="none" stroke="#22d36b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="22" r="2.4" fill="#ffd60a"/></svg><span>Strike<b>Lab</b></span></a>
+        <p class="muted" style="max-width:320px;font-size:14px">An options modeling workspace that runs on your own machine. Connect a Tradier account for live prices in the builder.</p>
+      </div>
+      <div><h5>Tools</h5><a href="#/markets">Markets</a><a href="#/build/bull-call-spread">Strategy Builder</a><a href="#/optimize">Optimizer</a><a href="#/flow">Flow Tape</a><a href="#/flow/guide">How to read flow</a><button class="foot-btn" data-act="tip-open">Today's tip</button></div>
+      <div><h5>Explore</h5><a href="#/strategies">Strategy Library</a><a href="#/build/iron-condor">Iron Condor</a><a href="#/build/covered-call">Covered Call</a></div>
+      <div><h5>Popular</h5><a href="#/build/long-call/NVDA">NVDA calls</a><a href="#/build/long-straddle/TSLA">TSLA straddle</a><a href="#/build/bull-put-spread/QQQ">QQQ put spread</a></div>
+    </div>
+    <div class="disclaimer">Options carry substantial risk and are not appropriate for every investor. With a Tradier token configured, the builder and optimizer use Tradier quotes and option chains (delayed in the sandbox) and the flow tape shows real trades when prices stream; projected profit and loss is still a Black-Scholes estimate. Without a token, prices are simulated. Nothing here is investment advice.</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<button class="fb-btn" id="fbBtn" data-act="fb-open" hidden>Feedback</button>
+<div class="modal-back" id="feedback">
+  <div class="modal fb" role="dialog" aria-modal="true" aria-labelledby="fbTitle">
+    <div class="modal-head"><h3 id="fbTitle">Send feedback</h3><button class="x" data-act="fb-close" aria-label="Close">&times;</button></div>
+    <div class="modal-body" id="fbBody"></div>
+    <div class="tk-actions">
+      <button class="btn" data-act="fb-close">Cancel</button>
+      <button class="btn blue" data-act="fb-send" id="fbSend">Continue on GitHub &rsaquo;</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-back" id="ticket">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="tkTitle">
+    <div class="modal-head"><h3 id="tkTitle">Send order to Tradier</h3><button class="x" data-act="tk-close" aria-label="Close">&times;</button></div>
+    <div class="modal-body" id="ticketBody"></div>
+    <div class="tk-actions">
+      <button class="btn" data-act="tk-close" id="tkCloseBtn">Cancel</button>
+      <button class="btn blue" data-act="tk-preview" id="tkPreviewBtn">Preview order</button>
+      <button class="btn green" data-act="tk-place" id="tkPlaceBtn" hidden>Place order</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/pine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
